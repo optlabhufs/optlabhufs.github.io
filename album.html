@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Album · Optimization Lab @HUFS</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<!--
+  Album 페이지.  사진 목록은 album/album.json 에서 읽는다.
+  (album.json 은 scripts/build_album.py 가 album/ 안 파일 이름으로 만든다. 규칙: album/README.md)
+
+  - 사진 아래 글귀: 파일 이름의 `_label_` 뒤 글. 없으면 사진만 나온다.
+  - 정렬: 최신 날짜가 위. 왼쪽 -> 오른쪽, 위 -> 아래 순서로 읽히도록 가장 짧은 열에 차례로 놓는다.
+  - 로컬에서 볼 때는 파일을 더블클릭하지 말고  `python3 -m http.server`  후  http://localhost:8000/album.html
+    (브라우저가 file:// 에서는 json 을 못 읽는다)
+-->
+<style>
+  #grid { display:flex; gap:20px; align-items:flex-start; padding:32px 0 48px; }
+  .col { flex:1 1 0; min-width:0; }
+  figure { margin:0 0 20px; }
+  figure button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  figure img { display:block; width:100%; height:auto; box-shadow:0 1px 8px rgba(0,0,0,.3); }
+  figure.cap { background:#fff; box-shadow:0 1px 8px rgba(0,0,0,.3); }   /* 글귀가 있는 사진: 아래에 흰 상자 */
+  figure.cap img { box-shadow:none; }
+  figcaption { margin:0; padding:7px 10px 8px; font-size:13px; font-weight:500; line-height:1.4; color:#1b1b1b; text-align:center; white-space:nowrap; overflow:hidden; }
+  #empty { color:var(--muted); padding:48px 0; text-align:center; }
+  #lightbox { position:fixed; inset:0; z-index:50; display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px; background:rgba(0,0,0,.9); }
+  #lightbox.open { display:flex; }
+  #lightbox .close { position:absolute; inset:0; width:100%; background:none; border:0; cursor:zoom-out; }
+  #lightbox img { position:relative; pointer-events:none; max-width:100%; max-height:calc(100% - 48px); object-fit:contain; }
+  #lightbox p { position:relative; margin:0; color:#dedcd6; font-size:15px; text-align:center; pointer-events:none; }
+</style>
+</head>
+<body data-page="album">
+<main class="wrap">
+  <div class="page-head"><h1>Album</h1></div>
+  <div id="grid" aria-live="polite"></div>
+  <p id="empty" hidden>Coming soon.</p>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="close" type="button" aria-label="Close"></button>
+  <img alt="">
+  <p></p>
+</div>
+
+<script>
+  const GAP = 20;        // CSS 의 --gap 과 같게
+  const MIN_COL = 280;   // 열 하나의 최소 너비(px). 화면이 좁아지면 열 수가 줄어든다.
+  const LABEL_H = 0.13;  // 글귀가 있는 사진의 높이 보정(열 높이 균형용)
+  const CAP_MAX = 13;   // 글귀 기본 글자 크기(px)
+  const CAP_MIN = 9;     // 이보다 작아지면 줄이지 않고 두 줄로 나눈다
+
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const box = document.getElementById('lightbox');
+  let items = [];
+  let drawnCols = 0;
+
+  function src(it) { return 'album/' + encodeURIComponent(it.file); }
+
+  function openBox(it) {
+    box.querySelector('img').src = src(it);
+    box.querySelector('img').alt = it.label || '';
+    box.querySelector('p').textContent = it.label || '';
+    box.classList.add('open');
+    box.querySelector('.close').focus();
+  }
+  function closeBox() { box.classList.remove('open'); }
+  box.querySelector('.close').addEventListener('click', closeBox);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBox(); });
+
+  function colCount() {
+    return Math.max(1, Math.floor((grid.clientWidth + GAP) / (MIN_COL + GAP)));
+  }
+
+  // 사진을 최신순으로 한 장씩, 그때 가장 짧은 열에 놓는다 -> 위에서 아래, 왼쪽에서 오른쪽으로 읽힌다.
+  function layout() {
+    const n = colCount();
+    if (n === drawnCols) return;
+    drawnCols = n;
+    grid.textContent = '';
+    const cols = Array.from({ length: n }, () => {
+      const el = document.createElement('div');
+      el.className = 'col';
+      grid.appendChild(el);
+      return { el, h: 0 };
+    });
+    items.forEach((it) => {
+      const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
+      const fig = document.createElement('figure');
+      if (it.label) fig.className = 'cap';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', it.label ? 'Enlarge: ' + it.label : 'Enlarge photo');
+      btn.addEventListener('click', () => openBox(it));
+      const img = document.createElement('img');
+      img.src = src(it);
+      img.alt = it.label || '';
+      img.loading = 'lazy';
+      btn.appendChild(img);
+      fig.appendChild(btn);
+      if (it.label) {
+        const cap = document.createElement('figcaption');
+        cap.textContent = it.label;
+        fig.appendChild(cap);
+      }
+      c.el.appendChild(fig);
+      c.h += (it.r || 0.75) + (it.label ? LABEL_H : 0) + GAP / MIN_COL;
+    });
+  }
+
+  // 글귀를 사진 폭 안에서 한 줄로 보이게: 넘치면 글자 크기를 조금씩 줄인다.
+  // CAP_MIN 까지 줄여도 넘치면 그 크기로 두고 줄바꿈을 허용한다.
+  function fitCaptions() {
+    document.querySelectorAll('figcaption').forEach((cap) => {
+      cap.style.whiteSpace = 'nowrap';
+      let size = CAP_MAX;
+      cap.style.fontSize = size + 'px';
+      while (cap.scrollWidth > cap.clientWidth && size > CAP_MIN) {
+        size -= 0.5;
+        cap.style.fontSize = size + 'px';
+      }
+      if (cap.scrollWidth > cap.clientWidth) cap.style.whiteSpace = 'normal';
+    });
+  }
+
+  fetch('album/album.json', { cache: 'no-cache' })
+    .then((r) => r.json())
+    .then((data) => {
+      items = data;
+      if (!items.length) { empty.hidden = false; return; }
+      layout();
+      fitCaptions();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCaptions);
+      let t;
+      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { layout(); fitCaptions(); }, 120); });
+    })
+    .catch(() => { empty.textContent = 'album/album.json 을 불러오지 못했습니다.'; empty.hidden = false; });
+</script>
+</body>
+</html>
