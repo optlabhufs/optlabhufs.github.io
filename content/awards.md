@@ -36,6 +36,11 @@
 
 ## 2024
 
+### Optimization Grand Challenge 2024 | 4th place of 378 teams (Excellence Prize)
+- 수상자: 강문정, 조진영
+- 주관: 대한산업공학회(KIIE), LG CNS
+- 링크: https://ogchallenge.github.io/ogc/#2024
+
 ### Optimization Grand Challenge 2024 | 6th place of 378 teams (Special Prize)
 - 수상자: 최서여, 정보연
 - 주관: 대한산업공학회(KIIE), LG CNS
