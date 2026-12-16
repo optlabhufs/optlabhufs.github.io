@@ -29,6 +29,11 @@
 - 주관: 대한산업공학회(KIIE), LG CNS
 - 링크: https://ogchallenge.github.io/ogc/#2025
 
+### Optimization Grand Challenge 2025 | Challenge Prize
+- 수상자: 주재관
+- 주관: 대한산업공학회(KIIE), LG CNS
+- 링크: https://ogchallenge.github.io/ogc/#2025
+
 ### 제21회 한국대학생 산업공학 프로젝트 경진대회 | 동상
 - 수상자: 금교현, 노성민, 서민석, 김소윤, 이충목\*
 - 작품: 어구 통합 관리 시스템
