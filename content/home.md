@@ -12,7 +12,7 @@
 
     연구 분야를 줄글로 적습니다.
 
-  ※ Recent Publications 와 News 는 publications.md / awards.md 에서 자동으로 가져옵니다. (여기서 고치지 않음)
+  ※ Recent Publications 와 Recent Awards 는 publications.md / awards.md 에서 자동으로 가져옵니다. (여기서 고치지 않음)
 -->
 
 Analyzing, modeling, designing, and implementing algorithms for optimization problems using in-depth theory and state-of-the-art tools.

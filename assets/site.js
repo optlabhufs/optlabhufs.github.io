@@ -10,7 +10,7 @@
     ['members.html', 'Members'],
     ['publications.html', 'Publications'],
     ['research.html', 'Research'],
-    ['news.html', 'News'],
+    ['awards.html', 'Awards'],
     ['album.html', 'Album'],
     ['contact.html', 'Contact'],
   ];
@@ -293,7 +293,7 @@
     var d = document.body.dataset;
     return Promise.all([loadText(d.src), loadNames()]).then(function (r) { render(root, r[0], { tabs: d.tabs === 'true', counts: d.counts === 'true' }); boldNames(root, r[1]); });
   }
-  function pageNews(root) {
+  function pageAwards(root) {
     return Promise.all([loadText('content/awards.md'), loadNames()]).then(function (r) { renderAwards(root, parseAwards(r[0])); boldNames(root, r[1]); });
   }
   function pageMembers(root) {
@@ -346,7 +346,7 @@
     });
   }
   function homeRecent() {
-    var pubBox = document.getElementById('recent-pubs'), newsBox = document.getElementById('recent-news');
+    var pubBox = document.getElementById('recent-pubs'), awardsBox = document.getElementById('recent-awards');
     return Promise.all([loadText('content/publications.md'), loadText('content/awards.md'), loadNames()]).then(function (r) {
       var all = [];
       parsePubs(r[0]).forEach(function (s) { all = all.concat(s.items); });
@@ -355,14 +355,14 @@
       pubBox.innerHTML = '<div class="rows narrow">' + all.map(function (p) {
         return '<div class="row"><div class="lab">' + esc(p.y) + '</div><div class="val">' + inline(p.t) + '</div></div>';
       }).join('') + '</div>';
-      var news = [];
-      parseAwards(r[1]).forEach(function (y) { y.items.forEach(function (a) { news.push({ year: y.year, a: a }); }); });
-      newsBox.innerHTML = '<div class="rows narrow recent">' + news.slice(0, 5).map(function (n) {
+      var recentAw = [];
+      parseAwards(r[1]).forEach(function (y) { y.items.forEach(function (a) { recentAw.push({ year: y.year, a: a }); }); });
+      awardsBox.innerHTML = '<div class="rows narrow recent">' + recentAw.slice(0, 5).map(function (n) {
         return '<div class="row"><div class="lab">' + esc(n.year) + '</div><div class="val"><div class="aw-event">' + eventHtml(n.a) +
           ' · ' + esc(n.a.award) + '</div>' + (n.a.who ? '<div class="aw-who">' + inline(n.a.who) + '</div>' : '') + '</div></div>';
       }).join('') + '</div>';
       enhance(pubBox);
-      boldNames(pubBox, r[2]); boldNames(newsBox, r[2]);
+      boldNames(pubBox, r[2]); boldNames(awardsBox, r[2]);
     });
   }
 
@@ -371,7 +371,7 @@
     if (window.marked) marked.use({ gfm: true, breaks: false });
     var root = document.getElementById('content'), page = document.body.dataset.page, job;
     if (page === 'home') job = Promise.all([pageHome(root), homeRecent()]);
-    else if (page === 'news') job = pageNews(root);
+    else if (page === 'awards') job = pageAwards(root);
     else if (page === 'members') job = pageMembers(root);
     else if (page === 'contact') job = pageContact(root);
     else if (page === 'md') job = pageGeneric(root);

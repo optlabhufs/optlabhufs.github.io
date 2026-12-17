@@ -109,7 +109,7 @@ body[data-rows="plain"] .rows .row { border: 0; padding: 6px 0; grid-template-co
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .sec-head a { font: 400 13px var(--mono); text-decoration: none; padding: 8px 0; }
 
-/* 수상(News) */
+/* 수상(Awards) */
 .year-block { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 40px 0; border-bottom: 1px solid var(--line); }
 .year-block h2 { flex: 0 0 96px; margin: 0; padding: 0; }
 .awards { flex: 1 1 420px; min-width: 0; }

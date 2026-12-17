@@ -1,7 +1,7 @@
 <!--
   ■ 영문 이름표 (members/names.md)
 
-  논문(Publications)·수상(News)에서 '연구실 구성원' 이름은 자동으로 굵게 나옵니다.
+  논문(Publications)·수상(Awards)에서 '연구실 구성원' 이름은 자동으로 굵게 나옵니다.
   · 한글 이름: students.md / alumni.md 표의 Name 칸에 있는 사람이 자동으로 굵어집니다. (따로 적을 것 없음)
   · 영문 이름: 자동으로 알 수 없으므로 여기에 '- 한글이름 | English Name' 으로 한 줄씩 적어 줍니다.
     새 학생이 들어오면 students.md 에 추가하고, 논문에 영문으로 나온다면 여기에도 한 줄 추가하세요.

@@ -6,7 +6,7 @@
 ## 폴더 구조
 
 ```
-index.html  members.html  publications.html  research.html  news.html  album.html  contact.html
+index.html  members.html  publications.html  research.html  awards.html  album.html  contact.html
                   ← 페이지 틀. 보통 고칠 일 없음
 content/
   home.md                 홈: 제목 아래 소개 문장 + Research 소개
@@ -14,7 +14,7 @@ content/
   members/students.md     현재 학생 (표)
   members/alumni.md       졸업생·인턴 (표)
   publications.md         논문 목록 (홈의 Recent Publications 도 여기서 자동으로 가져감)
-  awards.md               수상 목록 (News 페이지, 홈의 News 도 여기서 자동으로 가져감)
+  awards.md               수상 목록 (Awards 페이지, 홈의 Recent Awards 도 여기서 자동으로 가져감)
   research.md             Patents, Projects
   contact.md              이메일, 호실, 주소
 album/                    앨범 사진 (이름 규칙: album/README.md)
