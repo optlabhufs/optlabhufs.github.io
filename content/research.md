@@ -1,7 +1,7 @@
 <!--
   ■ 연구 페이지 (research.md)  — Patents, Projects
 
-  [형식]  ## 제목 하나가 섹션 하나.  아래에 '- 기간/연도 | 내용' 줄을 적습니다.  Projects 가 위, Patents 가 아래.
+  [형식]  ## 제목 하나가 섹션 하나.  아래에 '- 기간/연도 | 내용' 줄을 적습니다.  Projects 가 위, Patents 가 아래. ## 제목마다 위쪽 버튼(탭)이 하나씩 생깁니다.
 
     ## Projects
     - 2025.03 – Present | **과제명**<br>지원 기관          ← 진행 중이면 끝에 Present
