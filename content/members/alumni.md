@@ -34,14 +34,14 @@
 
 | Name | Period | Now |
 |---|---|---|
-| 고정윤 | 2024.04 – 2026.02 | M.S. Student, Korea University IME |
+| 고정윤 | 2024.04 – 2026.02 | M.S. Student, Korea Univ. IME |
 | 황태강 | 2023.03 – 2024.08 | Ph.D. Student, KAIST ISE |
 | 이가희 | 2023.03 – 2023.08 | — |
 | 이제리미 | 2021.03 – 2023.02 | LG CNS |
 | 노영주 | 2020.10 – 2022.02 | LG CNS |
-| 차형주 | 2020.03 – 2020.08 | Ph.D., Korea University |
+| 차형주 | 2020.03 – 2020.08 | Ph.D., Korea Univ. |
 | 정기원 | 2019.03 – 2020.02 | LG Electronics |
 | 강대묵 | 2018.09 – 2019.02 | SK Hynix |
-| 이유경 | 2018.03 – 2019.02 | Ph.D., Boston University |
+| 이유경 | 2018.03 – 2019.02 | Ph.D., Boston Univ. |
 | 김예린 | 2017.03 – 2018.08 | SK Hynix |
-| 안들에봄 | 2016.03 – 2017.02 | Ph.D., JKU PLM |
+| 안들에봄 | 2016.03 – 2017.02 | Ph.D., Johannes Kepler Univ. Linz PLM |
