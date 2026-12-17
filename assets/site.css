@@ -137,5 +137,6 @@ body[data-rows="plain"] .rows .row { gap: 14px 16px; }
 
 /* 하단 */
 .foot { border-top: 1px solid var(--line2); font: 400 12px var(--mono); color: var(--muted); margin-top: 24px; }
-.foot-in { padding-top: 28px; padding-bottom: 40px; }
+.foot-in { padding-top: 28px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.foot-in #last-updated[hidden] { display: none; }
 .foot a { color: inherit; text-decoration: underline; }

@@ -20,7 +20,31 @@
     deptUrl: 'https://ime.hufs.ac.kr/ime/index.do',
     univName: 'Hankuk University of Foreign Studies',
     univUrl: 'https://www.hufs.ac.kr/hufs/index.do',
+    repo: 'optlabhufs/optlabhufs.github.io',   // 하단 'Last updated' 날짜를 가져올 저장소 (이름이 바뀌면 여기도 수정)
   };
+
+
+  // 하단 'Last updated': 저장소의 가장 최근 커밋 날짜(GitHub 공개 API). 못 가져오면 그냥 숨긴다.
+  function lastUpdated() {
+    var el = document.getElementById('last-updated');
+    if (!el) return;
+    function show(iso) {
+      var d = new Date(iso);
+      if (isNaN(d)) return;
+      var z = function (n) { return (n < 10 ? '0' : '') + n; };
+      el.textContent = 'Last updated ' + d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate());
+      el.hidden = false;
+    }
+    var key = 'lastUpdated';
+    try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 600000) return show(c.d); } catch (e) {}
+    fetch('https://api.github.com/repos/' + SITE.repo + '/commits?per_page=1')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (j) {
+        var d = j[0].commit.committer.date;
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+        show(d);
+      }).catch(function () {});
+  }
 
   // ───────── 작은 도구 ─────────
   function esc(s) {
@@ -102,8 +126,10 @@
       '<header class="bar"><div class="wrap bar-in"><a class="brand" href="index.html"><img src="images/logo.png" alt="">' +
       esc(SITE.title) + '</a><nav>' + links + '</nav></div></header>');
     document.body.insertAdjacentHTML('beforeend',
-      '<footer class="foot"><div class="wrap foot-in">Optimization Lab · <a href="' + SITE.deptUrl + '" target="_blank" rel="noopener">' +
-      esc(SITE.deptName) + '</a>, <a href="' + SITE.univUrl + '" target="_blank" rel="noopener">' + esc(SITE.univName) + '</a></div></footer>');
+      '<footer class="foot"><div class="wrap foot-in"><span>Optimization Lab · <a href="' + SITE.deptUrl + '" target="_blank" rel="noopener">' +
+      esc(SITE.deptName) + '</a>, <a href="' + SITE.univUrl + '" target="_blank" rel="noopener">' + esc(SITE.univName) + '</a></span>' +
+      '<span id="last-updated" hidden></span></div></footer>');
+    lastUpdated();
   }
 
   // ───────── 마크다운 -> 화면 ─────────
