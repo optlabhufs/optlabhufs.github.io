@@ -34,7 +34,7 @@
 
 | Name | Period | Now |
 |---|---|---|
-| 고정윤 | 2024.04 – 2026.02 | M.S. Student, Korea Univ. IME |
+| 고정윤 | 2025.09 – 2026.02 | M.S. Student, Korea Univ. IME |
 | 황태강 | 2023.03 – 2024.08 | Ph.D. Student, KAIST ISE |
 | 이가희 | 2023.03 – 2023.08 | — |
 | 이제리미 | 2021.03 – 2023.02 | LG CNS |
