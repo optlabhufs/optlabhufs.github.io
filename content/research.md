@@ -35,12 +35,12 @@
 
 ## Patents
 
-- 2026 | 이충목, 성현서, 이가희, 임채준, 황태강, “일상 생활 속 일반인을 활용한 배달추천시스템(System for recommending delivery using ordinary people in their daily lives),” Korea Patent 10-30456500000.
-- 2026 | 이충목, 이제리미, 강유나, 고은서, “전기 자동차의 충전소 경로 안내 시스템 및 방법 (System for informating charging station of electric vehicle),” Korea Patent 10-29822680000.
-- 2022 | 이충목, 차형주, 김동균, 송보경, “배송지 간 접근성 및 다중 모드 사용을 고려한 계층적 경로 추천 방법 및 시스템 (A hierarchical route recommendation method and system considering inter-node accessibility using multimodes),” Korea Patent 10-24597560000.
-- 2020 | 이충목, 강대묵, 김민우, 이규성, 조진영, 전서구, “대기시간 감소를 위한 차량과 승객 매칭 시스템 (Vehicle and passenger matching system for reducing waiting time),” Korea Patent 10-21462670000.
-- 2020 | 이충목, 강대묵, 김민우, 이규성, 조진영, 전서구, “공차시간 감소를 위한 추천경로 안내 시스템 및 그 방법(Recommend route guidance system and method for reducing tolerance time),” Korea Patent 10-21254720000.
-- 2020 | 이충목, 정기원, 김준연, 김현경, “다중 경로 추천 시스템 및 방법 (System for guiding multi road and method thereof),” Korea Patent 10-22636080000.
+- 2026 | 이충목, 성현서, 이가희, 임채준, 황태강, “일상 생활 속 일반인을 활용한 배달추천시스템(System for recommending delivery using ordinary people in their daily lives),” Korea Patent 10-3045650.
+- 2026 | 이충목, 이제리미, 강유나, 고은서, “전기 자동차의 충전소 경로 안내 시스템 및 방법 (System for informating charging station of electric vehicle),” Korea Patent 10-2982268.
+- 2022 | 이충목, 차형주, 김동균, 송보경, “배송지 간 접근성 및 다중 모드 사용을 고려한 계층적 경로 추천 방법 및 시스템 (A hierarchical route recommendation method and system considering inter-node accessibility using multimodes),” Korea Patent 10-2459756.
+- 2020 | 이충목, 강대묵, 김민우, 이규성, 조진영, 전서구, “대기시간 감소를 위한 차량과 승객 매칭 시스템 (Vehicle and passenger matching system for reducing waiting time),” Korea Patent 10-2146267.
+- 2020 | 이충목, 강대묵, 김민우, 이규성, 조진영, 전서구, “공차시간 감소를 위한 추천경로 안내 시스템 및 그 방법(Recommend route guidance system and method for reducing tolerance time),” Korea Patent 10-2125472.
+- 2020 | 이충목, 정기원, 김준연, 김현경, “다중 경로 추천 시스템 및 방법 (System for guiding multi road and method thereof),” Korea Patent 10-2263608.
 - 2020 | Randall L. Cogill, Chungmok Lee, Zubair Nabi, Joe Naoum-Sawaya, Martin Rufli, Robert Shorten, Tigran Tchrakian, Rudi Verago, Fabian Wirth, Sergiy Zhuk, “System for charging mobile device using an ad-hoc infrastructure with energy harvesting capabilities,” US Patent US10587132B2.
 - 2018 | Randall L Cogill, Olivier Gallay, Chungmok Lee, Zubair Nabi, Martin Rufli, Robert Shorten, Tigran Tchrakian, Rudi Verago, Fabian R Wirth, Sergiy Zhuk, and International Business Machines Corporation, “System and method for air-pollutant source-localization using parked motor vehicles,” US9952190B2.
 - 2017 | Randall Lee Cogill, Olivier Gallay, Chungmok Lee, Zubair Nabi, Martin Rufli, Robert Shorten, Tigran Tchrakian, Rudi Verago, Fabian Roger Wirth, Jia Y Yu, and others, “Distributed parking space detection, characterization, advertisement, and enforcement,” US Patent US9601018B2.
