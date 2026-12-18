@@ -19,3 +19,9 @@
 - 황태강 | Taekang Hwang
 - 노영주 | Youngjoo Roh
 - 이제리미 | Jerimi Lee
+- 고정윤 | Jeongyoon Ko
+- 강대묵 | Daemook Kang
+- 김예린 | Yerin Kim
+- 이유경 | Yukyung Lee
+- 차형주 | Hyungjoo Cha
+- 정기원 | Keewon Jeong
