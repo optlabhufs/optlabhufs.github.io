@@ -41,7 +41,7 @@
 | 노영주 | 2020.10 – 2022.02 | LG CNS |
 | 차형주 | 2020.03 – 2020.08 | Ph.D., Korea Univ. |
 | 정기원 | 2019.03 – 2020.02 | LG Electronics |
-| 강대묵 | 2018.09 – 2019.02 | SK Hynix |
+| 강대묵 | 2018.09 – 2019.02 | SK hynix |
 | 이유경 | 2018.03 – 2019.02 | Ph.D., Boston Univ. |
-| 김예린 | 2017.03 – 2018.08 | SK Hynix |
+| 김예린 | 2017.03 – 2018.08 | SK hynix |
 | 안들에봄 | 2016.03 – 2017.02 | Ph.D., Johannes Kepler Univ. Linz PLM |
